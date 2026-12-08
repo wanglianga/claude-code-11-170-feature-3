@@ -1,0 +1,28 @@
+{
+  "site": "http://127.0.0.1:42701",
+  "scenario": "附件原版到期交接：DOM 行峰值与认领竞态复现",
+  "domBloat": {
+    "coldOpenRows": 480,
+    "coldOpenHiddenRows": 420,
+    "afterSwitchStation2": {
+      "total": 480,
+      "hidden": 420
+    },
+    "afterScanA480": {
+      "total": 480,
+      "hidden": 420
+    },
+    "domPeakRows": 480,
+    "budget": 80,
+    "exceedsBudget": true
+  },
+  "claimRace": {
+    "beforeClaim": "A001 · 待接收",
+    "claimImmediately": "A001 · 认领待核",
+    "afterStaleManifestArrived": "A001 · 待接收",
+    "outputAfterReceive": "A001 · 已实收",
+    "recordBook": "A001",
+    "receiptGenerated": true
+  },
+  "conclusion": "原版冷开即建 480 个物件行（切库位仅 hidden 隐藏，峰值仍 480 > 80）；刷新清单的 claimed.clear() 会让在途旧清单覆盖本地新认领，A001 被错误实收并写入接收簿。"
+}

@@ -1,0 +1,393 @@
+{
+  "site": "http://127.0.0.1:38935",
+  "rowBudget": 80,
+  "scenarios": {
+    "guest": {
+      "gateText": "此页面需要柜台身份",
+      "requests": [
+        "/expiry.html",
+        "/expiry.js"
+      ]
+    },
+    "a001Receive": {
+      "peakRows": 20,
+      "peakLog": [
+        {
+          "tMs": 75,
+          "n": 20
+        }
+      ],
+      "receipts": [
+        "A001"
+      ]
+    },
+    "a001ClaimRace": {
+      "peakRows": 20,
+      "refreshMs": 474,
+      "receipts": [],
+      "sync": "R1 已读（rev=1，在途旧清单仅补缺）"
+    },
+    "station2SweepAndA480": {
+      "sameStationClickableItems": 20,
+      "extraOperationsToContinue": [
+        "点击“下一页”1 次（第 1 页仅 A061–A080，A083 在第 2 页 A081–A100）"
+      ],
+      "rowsAfterRemoteScan": 20,
+      "peakRows": 20,
+      "peakLog": [
+        {
+          "tMs": 62,
+          "n": 20
+        }
+      ],
+      "hiddenRows": 0,
+      "finalReceipts": [
+        "A480"
+      ]
+    },
+    "domPeakSweep": {
+      "peakRows": 20,
+      "peakLog": [
+        {
+          "tMs": 99,
+          "n": 20
+        }
+      ],
+      "checkpointCount": 26,
+      "rowsEach": 20
+    }
+  },
+  "assertions": [
+    {
+      "name": "游客访问到期台被门控",
+      "ok": true,
+      "detail": "此页面需要柜台身份"
+    },
+    {
+      "name": "游客会话不加载 expiry-core.js",
+      "ok": true,
+      "detail": "http://127.0.0.1:38935/expiry.html,http://127.0.0.1:38935/expiry.js"
+    },
+    {
+      "name": "游客会话无物件行",
+      "ok": true,
+      "detail": "0 行"
+    },
+    {
+      "name": "冷开 DOM 物件行 = 20 且 ≤ 80",
+      "ok": true,
+      "detail": "peak=20"
+    },
+    {
+      "name": "冷开无隐藏残留行",
+      "ok": true,
+      "detail": "hidden=0"
+    },
+    {
+      "name": "默认停在 1 号库位",
+      "ok": true,
+      "detail": "station=1"
+    },
+    {
+      "name": "冷开首行 A001 为待接收",
+      "ok": true,
+      "detail": "A001 · 待接收"
+    },
+    {
+      "name": "清单总量 480 件",
+      "ok": true,
+      "detail": "清单 480 件 · 本库位 60 件 · 当前 DOM 物件行 20 行"
+    },
+    {
+      "name": "扫出 A001 时为待接收",
+      "ok": true,
+      "detail": "A001 · 待接收"
+    },
+    {
+      "name": "扫描后仍为 20 行",
+      "ok": true,
+      "detail": "20 行"
+    },
+    {
+      "name": "确认实收后 A001 转为已实收",
+      "ok": true,
+      "detail": "A001 · 已实收"
+    },
+    {
+      "name": "接收簿只增加一条 A001 收讫",
+      "ok": true,
+      "detail": "[\"A001\"]"
+    },
+    {
+      "name": "重复确认实收不产生第二条记录",
+      "ok": true,
+      "detail": "[\"A001\"]"
+    },
+    {
+      "name": "场景 A 全程 DOM 行峰值 ≤ 80",
+      "ok": true,
+      "detail": "peak=20"
+    },
+    {
+      "name": "B 场景扫出 A001 时为待接收",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "收到认领后 A001 转为认领待核",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "在途旧清单到达后 A001 仍为认领待核",
+      "ok": true,
+      "detail": "R1 已读（rev=1，在途旧清单仅补缺）"
+    },
+    {
+      "name": "真实 dispatch.json 延迟生效（≈400ms）",
+      "ok": true,
+      "detail": "474ms"
+    },
+    {
+      "name": "二次旧清单后 A001 仍为认领待核",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新确实请求了远端清单",
+      "ok": true,
+      "detail": "2 次"
+    },
+    {
+      "name": "认领待核下点实收被阻止",
+      "ok": true,
+      "detail": "A001 · 认领待核"
+    },
+    {
+      "name": "阻止实收后接收簿无任何记录",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "name": "场景 B 全程 DOM 行峰值 ≤ 80",
+      "ok": true,
+      "detail": "peak=20"
+    },
+    {
+      "name": "切到 2 号库位后仍为 20 行",
+      "ok": true,
+      "detail": "20 行"
+    },
+    {
+      "name": "库位 2 第 1 页为货架顺序 A061–A080",
+      "ok": true,
+      "detail": "A061 · 待接收 … A080 · 待接收"
+    },
+    {
+      "name": "同库核货可直接点选的条目数 = 20",
+      "ok": true,
+      "detail": "20 条"
+    },
+    {
+      "name": "A083 不在第 1 页（需翻页继续）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "第 2 页按货架顺序包含 A083、A084、A085",
+      "ok": true,
+      "detail": "[2,3,4]"
+    },
+    {
+      "name": "A083 逐项核对为待接收",
+      "ok": true,
+      "detail": "A083 · 待接收"
+    },
+    {
+      "name": "A084 逐项核对为待接收",
+      "ok": true,
+      "detail": "A084 · 待接收"
+    },
+    {
+      "name": "A085 逐项核对为待接收",
+      "ok": true,
+      "detail": "A085 · 待接收"
+    },
+    {
+      "name": "连续核货期间未重新输入件号",
+      "ok": true,
+      "detail": "扫描框保持 \"A001\""
+    },
+    {
+      "name": "连续核货期间未离开 2 号库位",
+      "ok": true,
+      "detail": "station=2"
+    },
+    {
+      "name": "跨库扫码自动切到 8 号库位",
+      "ok": true,
+      "detail": "station=8"
+    },
+    {
+      "name": "扫出 A480 为待接收",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "远端扫码后 DOM 物件行 = 20",
+      "ok": true,
+      "detail": "20 行"
+    },
+    {
+      "name": "A480 确认实收",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "接收簿只留下 A480 一条收讫记录",
+      "ok": true,
+      "detail": "[\"A480\"]"
+    },
+    {
+      "name": "场景 B+C 全程 DOM 行峰值 ≤ 80（含隐藏行口径）",
+      "ok": true,
+      "detail": "peak=20"
+    },
+    {
+      "name": "全程无 hidden 隐藏残留行",
+      "ok": true,
+      "detail": "hidden=0"
+    },
+    {
+      "name": "库位 1 第 1 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 1 第 2 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 1 第 3 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 2 第 1 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 2 第 2 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 2 第 3 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 3 第 1 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 3 第 2 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 3 第 3 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 4 第 1 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 4 第 2 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 4 第 3 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 5 第 1 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 5 第 2 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 5 第 3 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 6 第 1 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 6 第 2 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 6 第 3 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 7 第 1 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 7 第 2 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 7 第 3 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 8 第 1 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 8 第 2 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "库位 8 第 3 页无隐藏行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "全量遍历后 DOM 物件行峰值 ≤ 80",
+      "ok": true,
+      "detail": "peak=20"
+    },
+    {
+      "name": "每个检查点恰好 20 行",
+      "ok": true,
+      "detail": "26 个检查点"
+    }
+  ],
+  "allPassed": true
+}

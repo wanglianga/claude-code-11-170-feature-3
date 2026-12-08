@@ -3,4 +3,4 @@ services:
     build: .
     ports:
       - "8000:8000"
-    # 公众公告 http://localhost:8000/ ，柜台 http://localhost:8000/clerk.html
+    # 公众公告 http://localhost:8000/ ，柜台 http://localhost:8000/clerk.html ，到期接收台 http://localhost:8000/expiry.html
